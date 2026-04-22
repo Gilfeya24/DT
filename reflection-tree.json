@@ -1,0 +1,404 @@
+{
+  "title": "The Daily Reflection Tree",
+  "version": "1.0.0",
+  "startId": "START",
+  "axes": {
+    "axis1": {
+      "name": "Locus",
+      "leftLabel": "external",
+      "rightLabel": "internal",
+      "dominantLabels": {
+        "internal": "Victor",
+        "external": "Victim"
+      },
+      "summaryPhrases": {
+        "internal": "you mostly noticed where your choices still mattered",
+        "external": "the day often felt like it was happening to you before you noticed your room to respond"
+      },
+      "tieBreaker": "internal"
+    },
+    "axis2": {
+      "name": "Orientation",
+      "leftLabel": "entitlement",
+      "rightLabel": "contribution",
+      "dominantLabels": {
+        "contribution": "Contribution",
+        "entitlement": "Entitlement"
+      },
+      "summaryPhrases": {
+        "contribution": "you measured the day more by what you gave than by what you were owed",
+        "entitlement": "your attention kept drifting toward what was missing, unfair, or insufficiently recognized"
+      },
+      "tieBreaker": "contribution"
+    },
+    "axis3": {
+      "name": "Radius",
+      "leftLabel": "self",
+      "rightLabel": "other",
+      "dominantLabels": {
+        "self": "Self-Centric",
+        "other": "Altrocentric"
+      },
+      "summaryPhrases": {
+        "other": "your attention widened beyond yourself toward team, colleague, or customer impact",
+        "self": "your attention kept collapsing back to your own load, your own stress, and your own unfinished work"
+      },
+      "tieBreaker": "other"
+    }
+  },
+  "summaryRules": [
+    {
+      "id": "all_three_expansive",
+      "when": {
+        "positiveCountEquals": 3
+      },
+      "text": "That combination usually creates steadier judgment and more meaning at work. Tomorrow, keep it practical: repeat one choice that helped another person move."
+    },
+    {
+      "id": "two_expansive",
+      "when": {
+        "positiveCountEquals": 2
+      },
+      "text": "There is solid ground here. One axis still tightened under pressure, but the rest of your answers show usable momentum for tomorrow."
+    },
+    {
+      "id": "one_expansive",
+      "when": {
+        "positiveCountEquals": 1
+      },
+      "text": "Today seems to have narrowed your field of view. That is information, not failure. Tomorrow, choose one small moment to reclaim agency and one small act that helps someone else."
+    },
+    {
+      "id": "none_expansive",
+      "when": {
+        "positiveCountEquals": 0
+      },
+      "text": "The day appears to have closed in on you. Nothing here requires self-blame. The next useful move is smaller: notice one choice, make one contribution, widen your concern by one person."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "START",
+      "parentId": null,
+      "type": "start",
+      "text": "Good evening. This is a short reflection, not a performance review. We will look at how you responded, what you gave, and who you held in view.",
+      "target": "A1_OPEN"
+    },
+    {
+      "id": "A1_OPEN",
+      "parentId": "START",
+      "type": "question",
+      "text": "Which word is closest to how today felt?",
+      "options": [
+        { "label": "Steady" },
+        { "label": "Stretching" },
+        { "label": "Messy" },
+        { "label": "Draining" }
+      ],
+      "target": "A1_ROUTE"
+    },
+    {
+      "id": "A1_ROUTE",
+      "parentId": "A1_OPEN",
+      "type": "decision",
+      "rules": [
+        {
+          "match": { "answerEquals": { "node": "A1_OPEN", "values": ["Steady", "Stretching"] } },
+          "target": "A1_Q_HIGH"
+        },
+        {
+          "match": { "answerEquals": { "node": "A1_OPEN", "values": ["Messy", "Draining"] } },
+          "target": "A1_Q_LOW"
+        }
+      ]
+    },
+    {
+      "id": "A1_Q_HIGH",
+      "parentId": "A1_ROUTE",
+      "type": "question",
+      "text": "You called today \"{A1_OPEN.answer}\". When something moved forward, what mattered most?",
+      "options": [
+        { "label": "I prepared before the moment arrived", "signals": ["axis1:internal"] },
+        { "label": "I adapted quickly when the plan changed", "signals": ["axis1:internal"] },
+        { "label": "Timing happened to break my way", "signals": ["axis1:external"] },
+        { "label": "Someone else carried the critical part", "signals": ["axis1:external"] }
+      ],
+      "target": "A1_Q_COMMON"
+    },
+    {
+      "id": "A1_Q_LOW",
+      "parentId": "A1_ROUTE",
+      "type": "question",
+      "text": "You called today \"{A1_OPEN.answer}\". When things got difficult, what was your first move?",
+      "options": [
+        { "label": "Look for what I could still influence", "signals": ["axis1:internal"] },
+        { "label": "Adjust the plan and keep moving", "signals": ["axis1:internal"] },
+        { "label": "Wait for direction or rescue", "signals": ["axis1:external"] },
+        { "label": "Replay why the situation was unfair", "signals": ["axis1:external"] }
+      ],
+      "target": "A1_Q_COMMON"
+    },
+    {
+      "id": "A1_Q_COMMON",
+      "parentId": "A1_Q_HIGH",
+      "type": "question",
+      "text": "Looking back, where did you still make a choice today?",
+      "options": [
+        { "label": "In how I prepared", "signals": ["axis1:internal"] },
+        { "label": "In how I responded under pressure", "signals": ["axis1:internal"] },
+        { "label": "Mostly others determined the outcome", "signals": ["axis1:external"] },
+        { "label": "I moved on autopilot more than I chose", "signals": ["axis1:external"] }
+      ],
+      "target": "A1_REFLECT_ROUTE"
+    },
+    {
+      "id": "A1_REFLECT_ROUTE",
+      "parentId": "A1_Q_COMMON",
+      "type": "decision",
+      "rules": [
+        {
+          "match": { "dominantEquals": { "axis": "axis1", "value": "internal" } },
+          "target": "A1_R_INT"
+        },
+        {
+          "match": { "dominantEquals": { "axis": "axis1", "value": "external" } },
+          "target": "A1_R_EXT"
+        }
+      ]
+    },
+    {
+      "id": "A1_R_INT",
+      "parentId": "A1_REFLECT_ROUTE",
+      "type": "reflection",
+      "text": "Your answers suggest you still saw your hand in the day. Even when conditions were mixed, you noticed preparation, response, or adaptation. That is agency: not total control, but ownership of your next move.",
+      "target": "BRIDGE_1_2"
+    },
+    {
+      "id": "A1_R_EXT",
+      "parentId": "A1_REFLECT_ROUTE",
+      "type": "reflection",
+      "text": "Your answers suggest the day pressed on you faster than you could shape it. That can be true and still incomplete. Somewhere inside \"{A1_OPEN.answer}\", you made at least one call. Reflection starts by finding that call, not by denying the pressure.",
+      "target": "BRIDGE_1_2"
+    },
+    {
+      "id": "BRIDGE_1_2",
+      "parentId": "A1_R_INT",
+      "type": "bridge",
+      "text": "Next, shift from how you handled the day to what you brought into it.",
+      "target": "A2_OPEN"
+    },
+    {
+      "id": "A2_OPEN",
+      "parentId": "BRIDGE_1_2",
+      "type": "question",
+      "text": "Think about one interaction today. What stands out most?",
+      "options": [
+        { "label": "I helped someone without being asked", "signals": ["axis2:contribution"] },
+        { "label": "I shared context or credit that helped the work", "signals": ["axis2:contribution"] },
+        { "label": "I felt overlooked for what I carried", "signals": ["axis2:entitlement"] },
+        { "label": "I kept score of who was doing more", "signals": ["axis2:entitlement"] }
+      ],
+      "target": "A2_ROUTE"
+    },
+    {
+      "id": "A2_ROUTE",
+      "parentId": "A2_OPEN",
+      "type": "decision",
+      "rules": [
+        {
+          "match": { "answerEquals": { "node": "A2_OPEN", "values": ["I helped someone without being asked", "I shared context or credit that helped the work"] } },
+          "target": "A2_Q_GIVE"
+        },
+        {
+          "match": { "answerEquals": { "node": "A2_OPEN", "values": ["I felt overlooked for what I carried", "I kept score of who was doing more"] } },
+          "target": "A2_Q_EXPECT"
+        }
+      ]
+    },
+    {
+      "id": "A2_Q_GIVE",
+      "parentId": "A2_ROUTE",
+      "type": "question",
+      "text": "What best describes the extra you brought?",
+      "options": [
+        { "label": "I unblocked someone else's progress", "signals": ["axis2:contribution"] },
+        { "label": "I improved a process or handoff", "signals": ["axis2:contribution"] },
+        { "label": "I did it mainly so my effort would be noticed", "signals": ["axis2:entitlement"] },
+        { "label": "I covered the gap but resented having to", "signals": ["axis2:entitlement"] }
+      ],
+      "target": "A2_Q_COMMON"
+    },
+    {
+      "id": "A2_Q_EXPECT",
+      "parentId": "A2_ROUTE",
+      "type": "question",
+      "text": "When you felt the imbalance, what stung most?",
+      "options": [
+        { "label": "My effort was not noticed", "signals": ["axis2:entitlement"] },
+        { "label": "Others seemed to get more support than I did", "signals": ["axis2:entitlement"] },
+        { "label": "I still found a way to help despite that", "signals": ["axis2:contribution"] },
+        { "label": "I quietly kept the work moving anyway", "signals": ["axis2:contribution"] }
+      ],
+      "target": "A2_Q_COMMON"
+    },
+    {
+      "id": "A2_Q_COMMON",
+      "parentId": "A2_Q_GIVE",
+      "type": "question",
+      "text": "By the end of the day, what felt most meaningful?",
+      "options": [
+        { "label": "Making someone else's work easier", "signals": ["axis2:contribution"] },
+        { "label": "Leaving the system a little better than I found it", "signals": ["axis2:contribution"] },
+        { "label": "Getting the acknowledgment I earned", "signals": ["axis2:entitlement"] },
+        { "label": "Proving I was right about the imbalance", "signals": ["axis2:entitlement"] }
+      ],
+      "target": "A2_REFLECT_ROUTE"
+    },
+    {
+      "id": "A2_REFLECT_ROUTE",
+      "parentId": "A2_Q_COMMON",
+      "type": "decision",
+      "rules": [
+        {
+          "match": { "dominantEquals": { "axis": "axis2", "value": "contribution" } },
+          "target": "A2_R_CONTRIB"
+        },
+        {
+          "match": { "dominantEquals": { "axis": "axis2", "value": "entitlement" } },
+          "target": "A2_R_ENTITLE"
+        }
+      ]
+    },
+    {
+      "id": "A2_R_CONTRIB",
+      "parentId": "A2_REFLECT_ROUTE",
+      "type": "reflection",
+      "text": "Your answers lean toward contribution. You seem most grounded when your work reduces friction for someone else or improves the system itself. Recognition still matters, but it is not the center of gravity.",
+      "target": "BRIDGE_2_3"
+    },
+    {
+      "id": "A2_R_ENTITLE",
+      "parentId": "A2_REFLECT_ROUTE",
+      "type": "reflection",
+      "text": "Your answers lean toward what was missing: recognition, fairness, support, acknowledgment. Those needs are real. The risk is that they become the only lens. Contribution begins when you ask not only \"What was I owed?\" but also \"What did I still add?\"",
+      "target": "BRIDGE_2_3"
+    },
+    {
+      "id": "BRIDGE_2_3",
+      "parentId": "A2_R_CONTRIB",
+      "type": "bridge",
+      "text": "One more shift: from what you gave to who you were holding in view while you worked.",
+      "target": "A3_OPEN"
+    },
+    {
+      "id": "A3_OPEN",
+      "parentId": "BRIDGE_2_3",
+      "type": "question",
+      "text": "When you think about today's biggest challenge, who comes to mind first?",
+      "options": [
+        { "label": "Me and my workload", "signals": ["axis3:self"] },
+        { "label": "My immediate team", "signals": ["axis3:other"] },
+        { "label": "A colleague who needed support", "signals": ["axis3:other"] },
+        { "label": "The customer or end user", "signals": ["axis3:other"] }
+      ],
+      "target": "A3_ROUTE"
+    },
+    {
+      "id": "A3_ROUTE",
+      "parentId": "A3_OPEN",
+      "type": "decision",
+      "rules": [
+        {
+          "match": { "answerEquals": { "node": "A3_OPEN", "values": ["Me and my workload"] } },
+          "target": "A3_Q_SELF"
+        },
+        {
+          "match": { "answerEquals": { "node": "A3_OPEN", "values": ["My immediate team", "A colleague who needed support", "The customer or end user"] } },
+          "target": "A3_Q_WIDE"
+        }
+      ]
+    },
+    {
+      "id": "A3_Q_SELF",
+      "parentId": "A3_ROUTE",
+      "type": "question",
+      "text": "What narrowed your attention most today?",
+      "options": [
+        { "label": "Protecting my time and energy", "signals": ["axis3:self"] },
+        { "label": "Worrying how I was being perceived", "signals": ["axis3:self"] },
+        { "label": "Trying to get through my own list first", "signals": ["axis3:self"] },
+        { "label": "Stress from outside work spilling inward", "signals": ["axis3:self"] }
+      ],
+      "target": "A3_Q_COMMON"
+    },
+    {
+      "id": "A3_Q_WIDE",
+      "parentId": "A3_ROUTE",
+      "type": "question",
+      "text": "What most widened your attention today?",
+      "options": [
+        { "label": "A shared deadline that mattered to all of us", "signals": ["axis3:other"] },
+        { "label": "Seeing someone else carry a heavier load", "signals": ["axis3:other"] },
+        { "label": "Remembering the customer impact", "signals": ["axis3:other"] },
+        { "label": "The work felt connected to something larger than my inbox", "signals": ["axis3:other"] }
+      ],
+      "target": "A3_Q_COMMON"
+    },
+    {
+      "id": "A3_Q_COMMON",
+      "parentId": "A3_Q_SELF",
+      "type": "question",
+      "text": "Which perspective would most improve tomorrow?",
+      "options": [
+        { "label": "What I need first", "signals": ["axis3:self"] },
+        { "label": "What the team needs from me", "signals": ["axis3:other"] },
+        { "label": "Who may be blocked because of me", "signals": ["axis3:other"] },
+        { "label": "What outcome matters beyond my inbox", "signals": ["axis3:other"] }
+      ],
+      "target": "A3_REFLECT_ROUTE"
+    },
+    {
+      "id": "A3_REFLECT_ROUTE",
+      "parentId": "A3_Q_COMMON",
+      "type": "decision",
+      "rules": [
+        {
+          "match": { "dominantEquals": { "axis": "axis3", "value": "other" } },
+          "target": "A3_R_OTHER"
+        },
+        {
+          "match": { "dominantEquals": { "axis": "axis3", "value": "self" } },
+          "target": "A3_R_SELF"
+        }
+      ]
+    },
+    {
+      "id": "A3_R_OTHER",
+      "parentId": "A3_REFLECT_ROUTE",
+      "type": "reflection",
+      "text": "Your answers suggest a wider radius of concern. You were not just tracking your own burden; you were also aware of team flow, another person's strain, or the customer on the other side of the work. That wider frame often reduces noise and increases meaning.",
+      "target": "SUMMARY"
+    },
+    {
+      "id": "A3_R_SELF",
+      "parentId": "A3_REFLECT_ROUTE",
+      "type": "reflection",
+      "text": "Your answers suggest the day tightened around your own load. That is a common stress response. The useful reframe is not to ignore yourself, but to widen the circle just enough to remember who else is touched by your next decision.",
+      "target": "SUMMARY"
+    },
+    {
+      "id": "SUMMARY",
+      "parentId": "A3_R_OTHER",
+      "type": "summary",
+      "text": "Today, {axis1.summaryPhrase}; {axis2.summaryPhrase}; and {axis3.summaryPhrase}. Your dominant pattern was {axis1.dominantLabel} on agency, {axis2.dominantLabel} on orientation, and {axis3.dominantLabel} on radius. {summary.variantText}",
+      "target": "END"
+    },
+    {
+      "id": "END",
+      "parentId": "SUMMARY",
+      "type": "end",
+      "text": "Reflection complete. Carry one useful insight into tomorrow.",
+      "target": null
+    }
+  ]
+}
